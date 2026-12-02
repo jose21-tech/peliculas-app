@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Películas</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <h1>Mis películas y series</h1>
+    <form>
+        <label for="titulo">Título</label>
+        <input type="text" id="titulo" name="titulo" required>
+
+        <label for="tipo">Película o Serie</label>
+        <select id="tipo" name="tipo">
+            <option value="pelicula">Película</option>
+            <option value="serie">Serie</option>
+        </select>
+
+        <label for="genero">Género</label>
+        <select id="genero" name="genero">
+            <option value="accion">Acción</option>
+            <option value="comedia">Comedia</option>
+            <option value="drama">Drama</option>
+            <option value="terror">Terror</option>
+            <option value="cienciaficcion">Ciencia ficción</option>
+            <option value="otro">Otro</option>
+        </select>
+
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado">
+            <option value="pendiente">Pendiente</option>
+            <option value="vista">Vista</option>
+        </select>
+
+        <button type="submit" id="botonAgregar">Agregar</button>
+    </form>
+    <section>
+        <h2>Mi lista</h2>
+        <label for="filtroEstado">Filtro estado</label>
+        <select id="filtroEstado" name="filtroEstado">
+            <option value="todos">Todos</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="vista">Vista</option>
+        </select>
+
+        <label for="filtroGenero">Filtro género</label>
+        <select id="filtroGenero" name="filtroGenero">
+            <option value="todos">Todos</option>
+            <option value="accion">Acción</option>
+            <option value="comedia">Comedia</option>
+            <option value="drama">Drama</option>
+            <option value="terror">Terror</option>
+            <option value="cienciaficcion">Ciencia ficción</option>
+            <option value="otro">Otro</option>
+        </select>
+
+        <ul id="lista"></ul>
+    </section>
+    <script src="app.js"></script>
+</body>
+</html>
