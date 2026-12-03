@@ -5,7 +5,7 @@ const genero = document.getElementById("genero");
 const estado = document.getElementById("estado");
 const lista = document.getElementById("lista");
 
-const peliculas = [];
+let peliculas = [];
 
 formulario.addEventListener("submit", function(event){
     event.preventDefault();
@@ -29,6 +29,8 @@ formulario.addEventListener("submit", function(event){
 
     peliculas.push(pelicula);
 
+    guardarPeliculas();
+
     console.log(peliculas);
     
     mostrarPeliculas();
@@ -39,9 +41,36 @@ formulario.addEventListener("submit", function(event){
 function mostrarPeliculas(){
     lista.innerHTML = "";
 
-    peliculas.forEach(function(peli){
+    peliculas.forEach(function(peli, indice){
         const elemento = document.createElement("li");
-        elemento.textContent = peli.titulo + " - " + peli.tipo + " - " + peli.genero + " - " + peli.estado;
+        elemento.textContent = peli.titulo + " - " + peli.tipo + " - " + peli.genero + " - " + peli.estado + " ";
+
+        const botonEliminar = document.createElement("button");
+        botonEliminar.textContent = "Eliminar";
+        botonEliminar.addEventListener("click", function(){
+            peliculas.splice(indice, 1);
+            guardarPeliculas();
+            mostrarPeliculas();
+        });
+
+        elemento.appendChild(botonEliminar);
         lista.appendChild(elemento);
     });
 }
+
+function guardarPeliculas(){
+
+    localStorage.setItem("peliculas", JSON.stringify(peliculas));
+}
+
+function cargarPeliculas(){
+
+    const peliculasGuardadas = localStorage.getItem("peliculas");
+
+    if(peliculasGuardadas !== null){
+        peliculas = JSON.parse(peliculasGuardadas);
+    }
+}
+
+cargarPeliculas();
+mostrarPeliculas();
