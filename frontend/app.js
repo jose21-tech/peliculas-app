@@ -61,8 +61,12 @@ formulario.addEventListener("submit", function(event){
         titulo: tituloPeli,
         tipo: tipoPeli,
         genero: generoPeli,
-        estado: estadoPeli
+        estado: estadoPeli,
+        // Número único para cada película: Date.now() da la fecha y hora
+        // en milisegundos, que es distinta cada vez que se agrega una
+        id: Date.now()
     };
+
 
     // La agregamos al final de la caja y guardamos en localStorage
     peliculas.push(pelicula);
@@ -95,7 +99,8 @@ function mostrarPeliculas(){
         if(filtroGenero.value !== "todos" && peli.genero !== filtroGenero.value) {
             return; // pasa a la siguiente película sin dibujar esta
         }
-
+        //Si el filtro de tipo no está en "todos" y esta película es de otro tipo,
+        // la saltea (el return pasa a la siguiente película sin dibujar esta)
         if(filtroTipo.value !== "todos" && peli.tipo !== filtroTipo.value){
             return;
         }
@@ -123,12 +128,17 @@ function mostrarPeliculas(){
             mostrarPeliculas();
         })
 
-        // Botón para eliminar ESTA película: splice borra 1 elemento
-        // en la posición "indice", y después guardamos y redibujamos.
+        // Botón para eliminar ESTA película
         const botonEliminar = document.createElement("button");
         botonEliminar.textContent = "Eliminar";
         botonEliminar.addEventListener("click", function(){
-            peliculas.splice(indice, 1);
+            // filter arma un array nuevo con las películas que cumplen la condición.
+            // "n" es cada película del array. Nos quedamos con todas las que tienen
+            // un id DISTINTO al de esta, así que esta es la única que queda afuera.
+            peliculas = peliculas.filter(function(n){
+                return n.id !== peli.id;
+            });
+            // Orden de siempre: guardar el cambio y volver a dibujar
             guardarPeliculas();
             mostrarPeliculas();
         });
