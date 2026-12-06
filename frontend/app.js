@@ -6,6 +6,7 @@ const titulo = document.getElementById("titulo");
 const tipo = document.getElementById("tipo");
 const genero = document.getElementById("genero");
 const estado = document.getElementById("estado");
+const mensajeError = document.getElementById("mensajeError");
 
 // La <ul> donde se dibujan las películas
 const lista = document.getElementById("lista");
@@ -52,10 +53,11 @@ formulario.addEventListener("submit", function(event){
     // Si el título quedó vacío (o solo espacios), avisamos y cortamos acá.
     // El return hace que no se ejecute nada de lo que está abajo.
     if(tituloPeli === ""){
-        alert("Escriba un título de película o serie");
+        mensajeError.textContent = "Escriba un título de película o serie";
         return;
     }
 
+    mensajeError.textContent = "";
     // Armamos la "ficha" de la película: un objeto con sus datos
     const pelicula = {
         titulo: tituloPeli,
