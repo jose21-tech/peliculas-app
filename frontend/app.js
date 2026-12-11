@@ -177,3 +177,20 @@ function cargarPeliculas(){
 // Primero traemos los datos y después los dibujamos. El orden importa.
 cargarPeliculas();
 mostrarPeliculas();
+
+async function traerPeliculas(){
+
+    try{
+        const respuesta = await fetch("http://localhost:3000/peliculas");
+
+        const datos = await respuesta.json();
+
+        console.log(datos);
+    }catch (error){
+        console.log("No se pudo conectar con el servidor", error);
+    }
+}
+
+traerPeliculas();
+
+

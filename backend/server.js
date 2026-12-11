@@ -1,33 +1,31 @@
-// Traemos la librería Express, que instalamos con npm
+// Traemos las librerías que instalamos con npm
 const express = require("express");
+const cors = require("cors");
 
-// Creamos la aplicación: es nuestro servidor
+// Creamos la aplicación (el servidor) y elegimos el puerto
 const app = express();
-
-// El número de la "puerta" por donde va a escuchar
 const PUERTO = 3000;
 
-// Ruta: cuando alguien pide la dirección "/" con GET (entrar a la página),
-// ejecutamos esta función. "req" es el pedido y "res" es la respuesta.
-app.get("/", function (req, res) {
-    // send manda un texto como respuesta
-    res.send("Hola desde el servidor de películas");
-});
+// Antes de las rutas: deja pasar los pedidos que vienen de otras páginas (CORS)
+app.use(cors());
 
-// Ruta nueva: cuando alguien pide "/peliculas" con GET...
-app.get("/peliculas", function (req, res) {
-    // ...respondemos con la lista completa en formato JSON
-    res.json(peliculas);
-});
-
-// Dejamos el servidor prendido, escuchando pedidos en ese puerto.
-// La función se ejecuta una sola vez, cuando el servidor arranca.
-app.listen(PUERTO, function () {
-    console.log("Servidor andando en http://localhost:" + PUERTO);
-});
-
+// Los datos de prueba
 const peliculas = [
     { id: 1, titulo: "Matrix", tipo: "pelicula", genero: "cienciaficcion", estado: "vista" },
     { id: 2, titulo: "Shrek", tipo: "pelicula", genero: "comedia", estado: "vista" }
 ];
 
+// Ruta "/": responde con un texto
+app.get("/", function (req, res) {
+    res.send("Hola desde el servidor de películas");
+});
+
+// Ruta "/peliculas": responde con la lista en formato JSON
+app.get("/peliculas", function (req, res) {
+    res.json(peliculas);
+});
+
+// Siempre al final: deja el servidor prendido escuchando pedidos
+app.listen(PUERTO, function () {
+    console.log("Servidor andando en http://localhost:" + PUERTO);
+});
